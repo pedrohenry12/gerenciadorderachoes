@@ -1,0 +1,432 @@
+/* ============================= */
+/* MODAL RACHA (NÍVEL 1) */
+/* ============================= */
+.overlayRacha {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9000;
+  backdrop-filter: blur(4px);
+}
+
+.modalRacha {
+  background: #ffffff;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 20px;
+  padding: 32px;
+  position: relative;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================= */
+/* BOTÃO FECHAR (GENÉRICO) */
+/* ============================= */
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #f5f5f5;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.close:hover {
+  background: #e0e0e0;
+  transform: rotate(90deg);
+}
+
+/* ============================= */
+/* CONTEÚDO RACHA */
+/* ============================= */
+.title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 24px;
+  color: #2c3e50;
+}
+
+.info {
+  list-style: none;
+  padding: 20px;
+  font-size: 16px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.info li {
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info li:last-child {
+  margin-bottom: 0;
+}
+
+.info strong {
+  color: #5b73f2;
+  font-weight: 700;
+}
+
+.presenca {
+  margin-top: 20px;
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #5b73f2 0%, #4f6ef7 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(91, 115, 242, 0.3);
+}
+
+.presenca:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(91, 115, 242, 0.4);
+}
+
+.presenca:active {
+  transform: translateY(0);
+}
+
+/* ============================= */
+/* MODAL PRESENÇA (NÍVEL 2) */
+/* ============================= */
+.overlayPresenca {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(4px);
+}
+
+.modalPresenca {
+  width: 90%;
+  max-width: 450px;
+  max-height: 80vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 24px;
+  padding: 28px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  overflow-y: auto;
+}
+
+.modalPresenca h2 {
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* HEADER */
+.header {
+  position: relative;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.header h2 {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.closePresenca {
+  position: absolute;
+  top: -4px;
+  right: 0;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 34px;
+  cursor: pointer;
+}
+
+/* ============================= */
+/* LISTA DE JOGADORES */
+/* ============================= */
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+/* Scrollbar personalizada */
+.lista::-webkit-scrollbar {
+  width: 6px;
+}
+
+.lista::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.lista::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+
+.lista::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* ITEM */
+.item {
+  background: white;
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.item span {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+  flex: 1;
+  text-transform: capitalize;
+}
+
+/* 🔥 CHECKBOX AGORA VISÍVEL */
+.item input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  accent-color: #667eea;
+  flex-shrink: 0;
+}
+
+/* ============================= */
+/* BOTÃO SALVAR */
+/* ============================= */
+.salvar {
+  margin-top: 24px;
+  width: 100%;
+  height: 54px;
+  background: white;
+  color: #667eea;
+  border: none;
+  border-radius: 16px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.salvar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.salvar:active {
+  transform: scale(0.98);
+}
+
+/* ============================= */
+/* MODAL JOGADORES PRESENTES (NÍVEL 3) */
+/* ============================= */
+.jogadoresPresentes {
+  width: 90%;
+  max-width: 550px;
+  max-height: 80vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 24px;
+  padding: 28px;
+  position: relative;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.jogadoresPresentes h2 {
+  color: white;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Scrollbar personalizada */
+.jogadoresPresentes::-webkit-scrollbar {
+  width: 6px;
+}
+
+.jogadoresPresentes::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.jogadoresPresentes::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+
+/* ============================= */
+/* LINHA DE CADA JOGADOR */
+/* ============================= */
+.linhaJogador {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Nome do jogador */
+.nomeJogador {
+  font-size: 18px;
+  font-weight: 800;
+  color: #667eea;
+  margin-bottom: 14px;
+  display: block;
+  text-transform: capitalize;
+}
+
+/* Container das opções */
+.opcoesContainer {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Opções (Goleiro / Pix / Dinheiro) */
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2c3e50;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #f8f9fa;
+  transition: all 0.2s;
+}
+
+.opcao:hover {
+  background: #e9ecef;
+}
+
+/* 🔥 CHECKBOX DAS OPÇÕES VISÍVEL */
+.opcao input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #667eea;
+  flex-shrink: 0;
+}
+
+/* Desabilitado */
+.opcao input:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* ============================= */
+/* RESPONSIVIDADE */
+/* ============================= */
+@media (max-width: 768px) {
+  .modalRacha {
+    width: 95%;
+    padding: 24px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .info {
+    font-size: 15px;
+    padding: 16px;
+  }
+
+  .modalPresenca {
+    width: 95%;
+    padding: 24px;
+  }
+
+  .item span {
+    font-size: 16px;
+  }
+
+  .jogadoresPresentes {
+    width: 95%;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modalRacha,
+  .modalPresenca {
+    width: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .lista {
+    max-height: calc(100vh - 250px);
+  }
+
+  .salvar {
+    height: 50px;
+    font-size: 16px;
+  }
+
+  .linhaJogador {
+    padding: 16px;
+  }
+
+  .opcao {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+
+  .opcoesContainer {
+    gap: 10px;
+  }
+}
